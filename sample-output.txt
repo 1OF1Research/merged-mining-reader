@@ -1,0 +1,42 @@
+Merged-Mining Reader
+1OF1 Research
+
+Window: Bitcoin heights 978145 down to 978002 — 144 in the window, 140 read in full, 4 unread after retries.
+Rootstock tip at read time: 9455094 (context only — every share below is derived from the Bitcoin reads alone).
+
+Blocks carrying the Rootstock merged-mining marker: 90 of 140 (64.3%).
+
+Per pool, as named in the coinbase:
+pool              blocks  with marker  share of merged    own merged
+AntPool               36           36            40.0%        100.0%
+F2Pool                23           23            25.6%        100.0%
+ViaBTC                 8            8             8.9%        100.0%
+Luxor                  7            7             7.8%        100.0%
+SecPool                7            7             7.8%        100.0%
+SpiderPool             7            7             7.8%        100.0%
+not named              2            1             1.1%         50.0%
+Poolin                 1            1             1.1%        100.0%
+Foundry USA           39            0             0.0%          0.0%
+MARA                   5            0             0.0%          0.0%
+OCEAN                  5            0             0.0%          0.0%
+
+How to read this:
+- "share of merged" is a pool's slice of the window's marker-carrying blocks.
+- "own merged" is the share of the pool's own blocks that carried the marker.
+- A pool is named only when its coinbase carries a recognisable name; the rest
+  group under "not named", so a named pool's share is a floor for that pool.
+
+Limits:
+- A block count over one window is a noisy stand-in for computing power. Shares
+  move from window to window; longer windows smooth the noise.
+- The marker search looks for the byte string RSK inside the coinbase
+  transaction — its input script or an OP_RETURN output. A pool merge-mining
+  Rootstock in a form this search cannot see would be missed.
+- A marker in a coinbase proves the block was built on a template that included
+  Rootstock work. It says nothing about how the Rootstock fees were divided.
+- Pool naming follows the text the pool wrote into its own coinbase. A pool can
+  write any name, or none, and some coinbases name more than one service; the
+  first recognisable name in the reader's table is the one counted.
+- Reads come from public endpoints (a Bitcoin data endpoint and a public
+  Rootstock node). Figures are derived from the returned bytes during the run;
+  no third-party share table is used.
